@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard - URL Detector</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🛡️ PhishGuard</div>
+            <p>Cybersecurity URL Detection System</p>
+        </header>
+
+        <main>
+
+            <h1>Check Website Safety</h1>
+
+            <p class="description">
+                Analyse a website URL for suspicious characteristics.
+            </p>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="Enter website URL..."
+                    value="{{ entered_url }}"
+                    required
+                >
+
+                <button type="submit">
+                    Analyse URL
+                </button>
+
+            </form>
+
+            {% if result %}
+
+            <div class="result">
+
+                <h2>Analysis Result</h2>
+
+                <h3>{{ result.status }}</h3>
+
+                <p>
+                    Risk Score: {{ result.score }}/100
+                </p>
+
+                <h4>Detected Characteristics</h4>
+
+                <ul>
+                    {% for detail in result.details %}
+                    <li>{{ detail }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+            <div class="notice">
+                Educational prototype only.
+                Do not enter personal information or passwords.
+            </div>
+
+        </main>
+
+        <footer>
+            PhishGuard | Student Cybersecurity Project
+        </footer>
+
+    </div>
+
+</body>
+</html>
